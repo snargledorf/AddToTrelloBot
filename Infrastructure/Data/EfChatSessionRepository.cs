@@ -1,8 +1,8 @@
-using AddToTrelloInboxBot.Domain.Entities;
-using AddToTrelloInboxBot.Domain.Interfaces;
+using AddToTrelloBot.Domain.Entities;
+using AddToTrelloBot.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace AddToTrelloInboxBot.Infrastructure.Data;
+namespace AddToTrelloBot.Infrastructure.Data;
 
 public class EfChatSessionRepository(AppDbContext dbContext) : IChatSessionRepository
 {
@@ -25,3 +25,4 @@ public class EfChatSessionRepository(AppDbContext dbContext) : IChatSessionRepos
         await dbContext.SaveChangesAsync();
     }
 }
+

@@ -1,11 +1,11 @@
-using AddToTrelloInboxBot;
-using AddToTrelloInboxBot.Application.Interfaces;
-using AddToTrelloInboxBot.Application.Services;
-using AddToTrelloInboxBot.Application.Strategies;
-using AddToTrelloInboxBot.Domain.Interfaces;
-using AddToTrelloInboxBot.Infrastructure.Data;
-using AddToTrelloInboxBot.Infrastructure.Email;
-using AddToTrelloInboxBot.Infrastructure.Telegram;
+using AddToTrelloBot;
+using AddToTrelloBot.Application.Interfaces;
+using AddToTrelloBot.Application.Services;
+using AddToTrelloBot.Application.Strategies;
+using AddToTrelloBot.Domain.Interfaces;
+using AddToTrelloBot.Infrastructure.Data;
+using AddToTrelloBot.Infrastructure.Email;
+using AddToTrelloBot.Infrastructure.Telegram;
 using Microsoft.EntityFrameworkCore;
 
 HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
@@ -61,3 +61,4 @@ if (builder.Environment.IsDevelopment())
 }
 
 await host.RunAsync();
+

@@ -1,6 +1,6 @@
-using AddToTrelloInboxBot.Domain.Entities;
+using AddToTrelloBot.Domain.Entities;
 
-namespace AddToTrelloInboxBot.Domain.Interfaces;
+namespace AddToTrelloBot.Domain.Interfaces;
 
 public interface IBotUpdateReader
 {
@@ -11,3 +11,4 @@ public interface IBotClient
 {
     Task SendMessageAsync(long chatId, string text, CancellationToken cancellationToken = default);
 }
+

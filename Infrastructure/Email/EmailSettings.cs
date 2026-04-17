@@ -1,4 +1,4 @@
-namespace AddToTrelloInboxBot.Infrastructure.Email;
+namespace AddToTrelloBot.Infrastructure.Email;
 
 public class EmailSettings
 {
@@ -8,3 +8,4 @@ public class EmailSettings
     public string SmtpPass { get; set; } = string.Empty;
     public string FromEmail { get; set; } = string.Empty;
 }
+

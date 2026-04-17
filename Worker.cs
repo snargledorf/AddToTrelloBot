@@ -1,6 +1,6 @@
-using AddToTrelloInboxBot.Application.Interfaces;
+using AddToTrelloBot.Application.Interfaces;
 
-namespace AddToTrelloInboxBot;
+namespace AddToTrelloBot;
 
 public class Worker(ITrelloBoardService trelloService, ILogger<Worker> logger) : BackgroundService
 {
@@ -22,3 +22,4 @@ public class Worker(ITrelloBoardService trelloService, ILogger<Worker> logger) :
         }
     }
 }
+

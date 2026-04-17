@@ -1,7 +1,7 @@
-using AddToTrelloInboxBot.Domain.Entities;
+using AddToTrelloBot.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace AddToTrelloInboxBot.Infrastructure.Data;
+namespace AddToTrelloBot.Infrastructure.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
@@ -16,3 +16,4 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         });
     }
 }
+

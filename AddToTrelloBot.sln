@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.2.0
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AddToTrelloInboxBot", "AddToTrelloInboxBot.csproj", "{B563B903-E23A-A520-926F-735DFEE0E9B0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AddToTrelloBot", "AddToTrelloBot.csproj", "{B563B903-E23A-A520-926F-735DFEE0E9B0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -22,3 +22,4 @@ Global
 		SolutionGuid = {4995FC45-FEF6-48E0-BD78-884494693DA7}
 	EndGlobalSection
 EndGlobal
+

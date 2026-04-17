@@ -1,6 +1,6 @@
-using AddToTrelloInboxBot.Application.Interfaces;
+using AddToTrelloBot.Application.Interfaces;
 
-namespace AddToTrelloInboxBot.Application.Services;
+namespace AddToTrelloBot.Application.Services;
 
 public class MessageParser : IMessageParser
 {
@@ -24,3 +24,4 @@ public class MessageParser : IMessageParser
         }
     }
 }
+

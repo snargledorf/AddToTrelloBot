@@ -13,7 +13,7 @@ public class EfChatSessionRepository(AppDbContext context) : IChatSessionReposit
 
     public async Task UpsertAsync(ChatSession session)
     {
-        var existing = await context.ChatSessions.FirstOrDefaultAsync(s => s.ChatId == session.ChatId);
+        ChatSession? existing = await context.ChatSessions.FirstOrDefaultAsync(s => s.ChatId == session.ChatId);
         if (existing == null)
         {
             context.ChatSessions.Add(session);

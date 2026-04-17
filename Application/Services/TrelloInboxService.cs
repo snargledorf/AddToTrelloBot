@@ -14,7 +14,7 @@ public class TrelloInboxService(
     {
         if (string.IsNullOrWhiteSpace(text)) return;
 
-        var session = await repository.GetByChatIdAsync(chatId);
+        ChatSession? session = await repository.GetByChatIdAsync(chatId);
 
         if (text.StartsWith("/start"))
         {

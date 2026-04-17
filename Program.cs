@@ -7,7 +7,7 @@ using AddToTrelloInboxBot.Infrastructure.Email;
 using AddToTrelloInboxBot.Infrastructure.Telegram;
 using Microsoft.EntityFrameworkCore;
 
-var builder = Host.CreateApplicationBuilder(args);
+HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
 
 // Hosting
 builder.Services.AddWindowsService(options =>
@@ -32,19 +32,15 @@ builder.Services.AddSingleton<IBotService, TelegramBotService>();
 
 builder.Services.AddHostedService<Worker>();
 
-var host = builder.Build();
+IHost host = builder.Build();
 
-// Ensure database is migrated
-using (var scope = host.Services.CreateScope())
+if (builder.Environment.IsDevelopment())
 {
-    var services = scope.ServiceProvider;
+    // Ensure database is migrated
+    using IServiceScope scope = host.Services.CreateScope();
+    IServiceProvider services = scope.ServiceProvider;
     var db = services.GetRequiredService<AppDbContext>();
-    var environment = services.GetRequiredService<IHostEnvironment>();
-
-    if (environment.IsDevelopment())
-    {
-        await db.Database.MigrateAsync();
-    }
+    await db.Database.MigrateAsync();
 }
 
 await host.RunAsync();

@@ -9,21 +9,13 @@ using Telegram.Bot.Types.Enums;
 
 namespace AddToTrelloInboxBot.Infrastructure.Telegram;
 
-public class TelegramBotService : IBotService
+public partial class TelegramBotService(
+    IOptions<BotSettings> settings,
+    IServiceScopeFactory scopeFactory,
+    ILogger<TelegramBotService> logger)
+    : IBotService
 {
-    private readonly ITelegramBotClient _botClient;
-    private readonly IServiceScopeFactory _scopeFactory;
-    private readonly ILogger<TelegramBotService> _logger;
-
-    public TelegramBotService(
-        IOptions<BotSettings> settings,
-        IServiceScopeFactory scopeFactory,
-        ILogger<TelegramBotService> logger)
-    {
-        _botClient = new TelegramBotClient(settings.Value.Token);
-        _scopeFactory = scopeFactory;
-        _logger = logger;
-    }
+    private readonly ITelegramBotClient _botClient = new TelegramBotClient(settings.Value.Token);
 
     public async Task StartReceivingAsync(CancellationToken cancellationToken)
     {
@@ -39,7 +31,7 @@ public class TelegramBotService : IBotService
             cancellationToken: cancellationToken
         );
 
-        _logger.LogInformation("Telegram Bot started.");
+        logger.LogInformation("Telegram Bot started.");
         await Task.CompletedTask;
     }
 
@@ -55,17 +47,17 @@ public class TelegramBotService : IBotService
 
         var chatId = message.Chat.Id;
         _logger.LogInformation("Received message from {ChatId}: {Text}", chatId, messageText);
+        long chatId = message.Chat.Id;
+        logger.LogInformation("Received message from {ChatId}: {Text}", chatId, messageText);
 
-        using (var scope = _scopeFactory.CreateScope())
-        {
-            var trelloService = scope.ServiceProvider.GetRequiredService<ITrelloInboxService>();
-            await trelloService.HandleMessageAsync(chatId, messageText);
-        }
+        using IServiceScope scope = scopeFactory.CreateScope();
+        var trelloService = scope.ServiceProvider.GetRequiredService<ITrelloInboxService>();
+        await trelloService.HandleMessageAsync(chatId, messageText);
     }
 
     private Task HandlePollingErrorAsync(ITelegramBotClient botClient, Exception exception, CancellationToken cancellationToken)
     {
-        _logger.LogError(exception, "Telegram Bot polling error");
+        logger.LogError(exception, "Telegram Bot polling error");
         return Task.CompletedTask;
     }
 }

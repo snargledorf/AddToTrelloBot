@@ -1,0 +1,44 @@
+using AddToTrelloInboxBot;
+using AddToTrelloInboxBot.Application.Interfaces;
+using AddToTrelloInboxBot.Application.Services;
+using AddToTrelloInboxBot.Domain.Interfaces;
+using AddToTrelloInboxBot.Infrastructure.Data;
+using AddToTrelloInboxBot.Infrastructure.Email;
+using AddToTrelloInboxBot.Infrastructure.Telegram;
+using Microsoft.EntityFrameworkCore;
+
+var builder = Host.CreateApplicationBuilder(args);
+
+// Hosting
+builder.Services.AddWindowsService(options =>
+{
+    options.ServiceName = "AddToTrelloInboxBot";
+});
+builder.Services.AddSystemd();
+
+// Configuration
+builder.Services.Configure<BotSettings>(builder.Configuration.GetSection("Telegram"));
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("Brevo"));
+
+// Database
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Services
+builder.Services.AddScoped<IChatSessionRepository, EfChatSessionRepository>();
+builder.Services.AddScoped<IEmailSender, MailKitEmailSender>();
+builder.Services.AddScoped<ITrelloInboxService, TrelloInboxService>();
+builder.Services.AddSingleton<IBotService, TelegramBotService>();
+
+builder.Services.AddHostedService<Worker>();
+
+var host = builder.Build();
+
+// Ensure database is created
+using (var scope = host.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.EnsureCreated();
+}
+
+host.Run();

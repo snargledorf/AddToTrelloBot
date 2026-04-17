@@ -1,0 +1,18 @@
+using AddToTrelloInboxBot.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace AddToTrelloInboxBot.Infrastructure.Data;
+
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+    public DbSet<ChatSession> ChatSessions => Set<ChatSession>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<ChatSession>(entity =>
+        {
+            entity.HasKey(e => e.ChatId);
+            entity.Property(e => e.ChatId).ValueGeneratedNever();
+        });
+    }
+}

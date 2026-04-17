@@ -45,10 +45,8 @@ public partial class TelegramBotService(
         if (update.Message is not { } message) return;
         if (message.Text is not { } messageText) return;
 
-        var chatId = message.Chat.Id;
-        _logger.LogInformation("Received message from {ChatId}: {Text}", chatId, messageText);
         long chatId = message.Chat.Id;
-        logger.LogInformation("Received message from {ChatId}: {Text}", chatId, messageText);
+        LogReceivedMessageFromChatIdText(chatId, messageText);
 
         using IServiceScope scope = scopeFactory.CreateScope();
         var trelloService = scope.ServiceProvider.GetRequiredService<ITrelloInboxService>();
@@ -60,4 +58,7 @@ public partial class TelegramBotService(
         logger.LogError(exception, "Telegram Bot polling error");
         return Task.CompletedTask;
     }
+
+    [LoggerMessage(LogLevel.Information, "Received message from {ChatId}: {Text}")]
+    partial void LogReceivedMessageFromChatIdText(long chatId, string text);
 }

@@ -18,13 +18,13 @@ namespace AddToTrelloInboxBot.Migrations
 
             modelBuilder.Entity("AddToTrelloInboxBot.Domain.Entities.ChatSession", b =>
                 {
-                    b.Property<long>("ChatId")
+                    b.Property<long>("UserId")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("TrelloEmail")
                         .HasColumnType("TEXT");
 
-                    b.HasKey("ChatId");
+                    b.HasKey("UserId");
 
                     b.ToTable("ChatSessions");
                 });

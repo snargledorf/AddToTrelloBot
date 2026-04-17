@@ -4,24 +4,24 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AddToTrelloInboxBot.Infrastructure.Data;
 
-public class EfChatSessionRepository(AppDbContext context) : IChatSessionRepository
+public class EfChatSessionRepository(AppDbContext dbContext) : IChatSessionRepository
 {
-    public async Task<ChatSession?> GetByChatIdAsync(long chatId)
+    public async Task<ChatSession?> GetByUserIdAsync(long userId)
     {
-        return await context.ChatSessions.FirstOrDefaultAsync(s => s.ChatId == chatId);
+        return await dbContext.ChatSessions.FirstOrDefaultAsync(s => s.UserId == userId);
     }
 
     public async Task UpsertAsync(ChatSession session)
     {
-        ChatSession? existing = await context.ChatSessions.FirstOrDefaultAsync(s => s.ChatId == session.ChatId);
+        var existing = await dbContext.ChatSessions.FirstOrDefaultAsync(s => s.UserId == session.UserId);
         if (existing == null)
         {
-            context.ChatSessions.Add(session);
+            await dbContext.ChatSessions.AddAsync(session);
         }
         else
         {
             existing.TrelloEmail = session.TrelloEmail;
         }
-        await context.SaveChangesAsync();
+        await dbContext.SaveChangesAsync();
     }
 }

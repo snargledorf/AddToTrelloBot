@@ -2,7 +2,7 @@ using AddToTrelloInboxBot.Application.Interfaces;
 
 namespace AddToTrelloInboxBot;
 
-public class Worker(ITrelloInboxService trelloService, ILogger<Worker> logger) : BackgroundService
+public class Worker(ITrelloBoardService trelloService, ILogger<Worker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {

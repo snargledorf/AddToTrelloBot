@@ -19,4 +19,10 @@
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.6" />
     <PackageReference Include="Telegram.Bot" Version="22.9.6.1" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="bot.db" />
+    <None Remove="bot.db-shm" />
+    <None Remove="bot.db-wal" />
+  </ItemGroup>
 </Project>

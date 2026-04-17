@@ -6,20 +6,23 @@ namespace AddToTrelloInboxBot.Application.Strategies;
 
 public class ForwardToTrelloStrategy(
     IBotClient botClient, 
-    IEmailSender emailSender, 
+    IEmailSender emailSender,
+    IMessageParser messageParser,
     ILogger<ForwardToTrelloStrategy> logger) : IUpdateStrategy
 {
     public int Priority => 100;
 
-    public bool CanHandle(string text, ChatSession? session) => true;
+    public bool CanHandle(string text, ChatSession? session) => !string.IsNullOrEmpty(session?.TrelloEmail);
 
-    public async Task HandleAsync(long chatId, string text, ChatSession? session, CancellationToken ct)
+    public async Task HandleAsync(long userId, long chatId, string text, ChatSession? session, CancellationToken ct)
     {
-        if (session?.TrelloEmail == null) return;
+        if (string.IsNullOrEmpty(session?.TrelloEmail)) return;
 
         try
         {
-            await emailSender.SendEmailAsync(session.TrelloEmail, text, text);
+            (string subject, string body) = messageParser.Parse(text);
+            
+            await emailSender.SendEmailAsync(session.TrelloEmail, subject, body);
             await botClient.SendMessageAsync(chatId, "Card added to Trello!", ct);
         }
         catch (Exception ex)

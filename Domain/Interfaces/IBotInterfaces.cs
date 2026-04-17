@@ -4,7 +4,7 @@ namespace AddToTrelloInboxBot.Domain.Interfaces;
 
 public interface IBotUpdateReader
 {
-    IAsyncEnumerable<BotUpdate> ReadUpdatesAsync(CancellationToken ct);
+    IAsyncEnumerable<BotChatMessage> ReadUpdatesAsync(CancellationToken ct);
 }
 
 public interface IBotClient

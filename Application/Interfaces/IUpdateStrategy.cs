@@ -6,5 +6,5 @@ public interface IUpdateStrategy
 {
     int Priority { get; }
     bool CanHandle(string text, ChatSession? session);
-    Task HandleAsync(long chatId, string text, ChatSession? session, CancellationToken ct);
+    Task HandleAsync(long userId, long chatId, string text, ChatSession? session, CancellationToken ct);
 }

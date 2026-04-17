@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AddToTrelloInboxBot.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260417173139_InitialCreate")]
+    [Migration("20260417204138_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -21,13 +21,13 @@ namespace AddToTrelloInboxBot.Migrations
 
             modelBuilder.Entity("AddToTrelloInboxBot.Domain.Entities.ChatSession", b =>
                 {
-                    b.Property<long>("ChatId")
+                    b.Property<long>("UserId")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("TrelloEmail")
                         .HasColumnType("TEXT");
 
-                    b.HasKey("ChatId");
+                    b.HasKey("UserId");
 
                     b.ToTable("ChatSessions");
                 });

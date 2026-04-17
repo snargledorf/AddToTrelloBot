@@ -4,6 +4,6 @@ namespace AddToTrelloInboxBot.Domain.Interfaces;
 
 public interface IChatSessionRepository
 {
-    Task<ChatSession?> GetByChatIdAsync(long chatId);
+    Task<ChatSession?> GetByUserIdAsync(long userId);
     Task UpsertAsync(ChatSession session);
 }

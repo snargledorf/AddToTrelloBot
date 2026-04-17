@@ -13,7 +13,7 @@ HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
 // Hosting
 builder.Services.AddWindowsService(options =>
 {
-    options.ServiceName = "AddToTrelloInboxBot";
+    options.ServiceName = "AddToTrelloBot";
 });
 builder.Services.AddSystemd();
 
@@ -30,15 +30,16 @@ builder.Services.AddSingleton<TelegramBotClientWrapper>();
 builder.Services.AddSingleton<IBotClient>(sp => sp.GetRequiredService<TelegramBotClientWrapper>());
 builder.Services.AddSingleton<IBotUpdateReader>(sp => sp.GetRequiredService<TelegramBotClientWrapper>());
 
-// Application Orchestrator (Singleton)
-builder.Services.AddSingleton<ITrelloInboxService, TrelloInboxService>();
+// Application Services (Singleton)
+builder.Services.AddSingleton<ITrelloBoardService, TrelloBoardService>();
+builder.Services.AddSingleton<IMessageParser, MessageParser>();
 
 // Unit of Work (Scoped)
-builder.Services.AddScoped<ITrelloInboxProcessor, TrelloInboxProcessor>();
+builder.Services.AddScoped<ITrelloBoardProcessor, TrelloBoardProcessor>();
 
 // Strategies (Scoped)
 builder.Services.AddScoped<IUpdateStrategy, StartCommandStrategy>();
-builder.Services.AddScoped<IUpdateStrategy, ConfigureEmailStrategy>();
+builder.Services.AddScoped<IUpdateStrategy, SetBoardEmailStrategy>();
 builder.Services.AddScoped<IUpdateStrategy, UnconfiguredSessionStrategy>();
 builder.Services.AddScoped<IUpdateStrategy, ForwardToTrelloStrategy>();
 

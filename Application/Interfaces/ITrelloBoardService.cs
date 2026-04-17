@@ -1,6 +1,6 @@
 namespace AddToTrelloInboxBot.Application.Interfaces;
 
-public interface ITrelloInboxService
+public interface ITrelloBoardService
 {
     Task StartProcessingAsync(CancellationToken ct);
 }

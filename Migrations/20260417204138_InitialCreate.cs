@@ -14,12 +14,12 @@ namespace AddToTrelloInboxBot.Migrations
                 name: "ChatSessions",
                 columns: table => new
                 {
-                    ChatId = table.Column<long>(type: "INTEGER", nullable: false),
+                    UserId = table.Column<long>(type: "INTEGER", nullable: false),
                     TrelloEmail = table.Column<string>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ChatSessions", x => x.ChatId);
+                    table.PrimaryKey("PK_ChatSessions", x => x.UserId);
                 });
         }
 

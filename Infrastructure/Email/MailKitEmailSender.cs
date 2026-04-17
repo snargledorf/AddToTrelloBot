@@ -12,8 +12,8 @@ public class MailKitEmailSender(IOptions<EmailSettings> settings) : IEmailSender
     public async Task SendEmailAsync(string to, string subject, string body)
     {
         var message = new MimeMessage();
-        message.From.Add(new MailboxAddress("Bot", _settings.FromEmail));
-        message.To.Add(new MailboxAddress("Trello", to));
+        message.From.Add(new MailboxAddress("Add to Trello Bot", _settings.FromEmail));
+        message.To.Add(new MailboxAddress("Trello Board", to));
         message.Subject = subject;
         message.Body = new TextPart("plain") { Text = body };
 

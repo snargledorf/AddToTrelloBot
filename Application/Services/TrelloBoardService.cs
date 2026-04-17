@@ -4,20 +4,20 @@ using AddToTrelloInboxBot.Domain.Interfaces;
 
 namespace AddToTrelloInboxBot.Application.Services;
 
-public class TrelloInboxService(
+public class TrelloBoardService(
     IBotUpdateReader updateReader,
     IServiceScopeFactory scopeFactory,
-    ILogger<TrelloInboxService> logger) : ITrelloInboxService
+    ILogger<TrelloBoardService> logger) : ITrelloBoardService
 {
     public async Task StartProcessingAsync(CancellationToken ct)
     {
-        logger.LogInformation("Trello Inbox Service starting...");
+        logger.LogInformation("Trello Board Service starting...");
 
-        await foreach (BotUpdate update in updateReader.ReadUpdatesAsync(ct))
+        await foreach (BotChatMessage update in updateReader.ReadUpdatesAsync(ct))
         {
             using IServiceScope scope = scopeFactory.CreateScope();
-            var processor = scope.ServiceProvider.GetRequiredService<ITrelloInboxProcessor>();
-            await processor.ProcessUpdateAsync(update.ChatId, update.Text, ct);
+            var processor = scope.ServiceProvider.GetRequiredService<ITrelloBoardProcessor>();
+            await processor.ProcessUpdateAsync(update.UserId, update.ChatId, update.Text, ct);
         }
     }
 }

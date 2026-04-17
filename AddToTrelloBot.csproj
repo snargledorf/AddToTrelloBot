@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>dotnet-AddToTrelloInboxBot-0280b0cc-7370-4105-8696-0d5b90e09161</UserSecretsId>
+    <UserSecretsId>dotnet-AddToTrelloBot-0280b0cc-7370-4105-8696-0d5b90e09161</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -26,3 +26,4 @@
     <None Remove="bot.db-wal" />
   </ItemGroup>
 </Project>
+

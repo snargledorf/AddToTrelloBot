@@ -1,7 +1,8 @@
-namespace AddToTrelloInboxBot.Domain.Entities;
+namespace AddToTrelloBot.Domain.Entities;
 
 public class ChatSession
 {
     public long UserId { get; set; }
     public string? TrelloEmail { get; set; }
 }
+

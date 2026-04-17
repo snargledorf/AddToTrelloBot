@@ -1,9 +1,9 @@
-using AddToTrelloInboxBot.Domain.Interfaces;
+using AddToTrelloBot.Domain.Interfaces;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Options;
 using MimeKit;
 
-namespace AddToTrelloInboxBot.Infrastructure.Email;
+namespace AddToTrelloBot.Infrastructure.Email;
 
 public class MailKitEmailSender(IOptions<EmailSettings> settings) : IEmailSender
 {
@@ -24,3 +24,4 @@ public class MailKitEmailSender(IOptions<EmailSettings> settings) : IEmailSender
         await client.DisconnectAsync(true);
     }
 }
+

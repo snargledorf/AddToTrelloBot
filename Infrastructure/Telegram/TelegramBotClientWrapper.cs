@@ -1,6 +1,6 @@
 using System.Threading.Channels;
-using AddToTrelloInboxBot.Domain.Entities;
-using AddToTrelloInboxBot.Domain.Interfaces;
+using AddToTrelloBot.Domain.Entities;
+using AddToTrelloBot.Domain.Interfaces;
 using Microsoft.Extensions.Options;
 using Telegram.Bot;
 using Telegram.Bot.Exceptions;
@@ -8,7 +8,7 @@ using Telegram.Bot.Polling;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 
-namespace AddToTrelloInboxBot.Infrastructure.Telegram;
+namespace AddToTrelloBot.Infrastructure.Telegram;
 
 public class TelegramBotClientWrapper(
     IOptions<BotSettings> settings,
@@ -52,3 +52,4 @@ public class TelegramBotClientWrapper(
             await Task.Delay(TimeSpan.FromSeconds(2), cancellationToken);
     }
 }
+

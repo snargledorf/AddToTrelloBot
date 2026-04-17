@@ -1,6 +1,6 @@
-using AddToTrelloInboxBot.Domain.Entities;
+using AddToTrelloBot.Domain.Entities;
 
-namespace AddToTrelloInboxBot.Application.Interfaces;
+namespace AddToTrelloBot.Application.Interfaces;
 
 public interface IUpdateStrategy
 {
@@ -8,3 +8,4 @@ public interface IUpdateStrategy
     bool CanHandle(string text, ChatSession? session);
     Task HandleAsync(long userId, long chatId, string text, ChatSession? session, CancellationToken ct);
 }
+

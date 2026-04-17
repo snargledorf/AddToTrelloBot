@@ -1,8 +1,8 @@
-using AddToTrelloInboxBot.Application.Interfaces;
-using AddToTrelloInboxBot.Domain.Entities;
-using AddToTrelloInboxBot.Domain.Interfaces;
+using AddToTrelloBot.Application.Interfaces;
+using AddToTrelloBot.Domain.Entities;
+using AddToTrelloBot.Domain.Interfaces;
 
-namespace AddToTrelloInboxBot.Application.Strategies;
+namespace AddToTrelloBot.Application.Strategies;
 
 public class SetBoardEmailStrategy(IBotClient botClient, IChatSessionRepository repository) : IUpdateStrategy
 {
@@ -25,3 +25,4 @@ public class SetBoardEmailStrategy(IBotClient botClient, IChatSessionRepository 
         await botClient.SendMessageAsync(chatId, $"Trello Board Email configured to: {email}", ct);
     }
 }
+

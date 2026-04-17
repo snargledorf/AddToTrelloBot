@@ -1,6 +1,7 @@
-namespace AddToTrelloInboxBot.Infrastructure.Telegram;
+namespace AddToTrelloBot.Infrastructure.Telegram;
 
 public class BotSettings
 {
     public string Token { get; set; } = string.Empty;
 }
+

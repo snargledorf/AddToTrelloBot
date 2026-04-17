@@ -1,8 +1,8 @@
-using AddToTrelloInboxBot.Application.Interfaces;
-using AddToTrelloInboxBot.Domain.Entities;
-using AddToTrelloInboxBot.Domain.Interfaces;
+using AddToTrelloBot.Application.Interfaces;
+using AddToTrelloBot.Domain.Entities;
+using AddToTrelloBot.Domain.Interfaces;
 
-namespace AddToTrelloInboxBot.Application.Services;
+namespace AddToTrelloBot.Application.Services;
 
 public class TrelloBoardProcessor(
     IChatSessionRepository repository,
@@ -24,3 +24,4 @@ public class TrelloBoardProcessor(
             logger.LogWarning("No strategy found to handle update for user {UserId} in chat {ChatId}", userId, chatId);
     }
 }
+

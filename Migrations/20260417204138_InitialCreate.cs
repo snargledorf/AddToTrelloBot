@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace AddToTrelloInboxBot.Migrations
+namespace AddToTrelloBot.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration
@@ -31,3 +31,4 @@ namespace AddToTrelloInboxBot.Migrations
         }
     }
 }
+

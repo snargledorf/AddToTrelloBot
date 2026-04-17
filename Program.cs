@@ -34,11 +34,17 @@ builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();
 
-// Ensure database is created
+// Ensure database is migrated
 using (var scope = host.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    db.Database.EnsureCreated();
+    var services = scope.ServiceProvider;
+    var db = services.GetRequiredService<AppDbContext>();
+    var environment = services.GetRequiredService<IHostEnvironment>();
+
+    if (environment.IsDevelopment())
+    {
+        await db.Database.MigrateAsync();
+    }
 }
 
-host.Run();
+await host.RunAsync();

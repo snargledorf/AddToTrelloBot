@@ -24,11 +24,20 @@ builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("Brev
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Services
+// Infrastructure (Singleton)
+builder.Services.AddSingleton<TelegramBotClientWrapper>();
+builder.Services.AddSingleton<IBotClient>(sp => sp.GetRequiredService<TelegramBotClientWrapper>());
+builder.Services.AddSingleton<IBotUpdateReader>(sp => sp.GetRequiredService<TelegramBotClientWrapper>());
+
+// Application Orchestrator (Singleton)
+builder.Services.AddSingleton<ITrelloInboxService, TrelloInboxService>();
+
+// Unit of Work (Scoped)
+builder.Services.AddScoped<ITrelloInboxProcessor, TrelloInboxProcessor>();
+
+// Dependencies (Scoped)
 builder.Services.AddScoped<IChatSessionRepository, EfChatSessionRepository>();
 builder.Services.AddScoped<IEmailSender, MailKitEmailSender>();
-builder.Services.AddScoped<ITrelloInboxService, TrelloInboxService>();
-builder.Services.AddSingleton<IBotService, TelegramBotService>();
 
 builder.Services.AddHostedService<Worker>();
 

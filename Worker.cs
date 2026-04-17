@@ -1,20 +1,24 @@
-using AddToTrelloInboxBot.Domain.Interfaces;
+using AddToTrelloInboxBot.Application.Interfaces;
 
 namespace AddToTrelloInboxBot;
 
-public class Worker(IBotService botService, ILogger<Worker> logger) : BackgroundService
+public class Worker(ITrelloInboxService trelloService, ILogger<Worker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        logger.LogInformation("Worker starting bot service...");
-        await botService.StartReceivingAsync(stoppingToken);
+        logger.LogInformation("Worker starting...");
 
-        // Keep the worker alive while the bot is running
-        while (!stoppingToken.IsCancellationRequested)
+        try
         {
-            await Task.Delay(1000, stoppingToken);
+            await trelloService.StartProcessingAsync(stoppingToken);
         }
-        
-        logger.LogInformation("Worker stopping...");
+        catch (OperationCanceledException)
+        {
+            logger.LogInformation("Worker stopping...");
+        }
+        catch (Exception ex)
+        {
+            logger.LogCritical(ex, "Worker crashed due to unhandled exception");
+        }
     }
 }

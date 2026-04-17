@@ -5,53 +5,19 @@ using AddToTrelloInboxBot.Domain.Interfaces;
 namespace AddToTrelloInboxBot.Application.Services;
 
 public class TrelloInboxService(
-    IChatSessionRepository repository,
-    IEmailSender emailSender,
-    IBotService botService,
+    IBotUpdateReader updateReader,
+    IServiceScopeFactory scopeFactory,
     ILogger<TrelloInboxService> logger) : ITrelloInboxService
 {
-    public async Task HandleMessageAsync(long chatId, string? text)
+    public async Task StartProcessingAsync(CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(text)) return;
+        logger.LogInformation("Trello Inbox Service starting...");
 
-        ChatSession? session = await repository.GetByChatIdAsync(chatId);
-
-        if (text.StartsWith("/start"))
+        await foreach (BotUpdate update in updateReader.ReadUpdatesAsync(ct))
         {
-            await SendResponseAsync(chatId, "Welcome! Please send your Trello Inbox email address first to configure this chat.");
-            return;
+            using IServiceScope scope = scopeFactory.CreateScope();
+            var processor = scope.ServiceProvider.GetRequiredService<ITrelloInboxProcessor>();
+            await processor.ProcessUpdateAsync(update.ChatId, update.Text, ct);
         }
-
-        if (text.Contains("@") && text.Contains("trello.com"))
-        {
-            session ??= new ChatSession { ChatId = chatId };
-            session.TrelloEmail = text.Trim();
-            await repository.UpsertAsync(session);
-            await SendResponseAsync(chatId, $"Trello Inbox email configured to: {session.TrelloEmail}");
-            return;
-        }
-
-        if (session?.TrelloEmail == null)
-        {
-            await SendResponseAsync(chatId, "Please configure your Trello Inbox email address first by sending it to me.");
-            return;
-        }
-
-        // Forward message to Trello
-        try
-        {
-            await emailSender.SendEmailAsync(session.TrelloEmail, text, text);
-            await SendResponseAsync(chatId, "Card added to Trello!");
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Failed to send email to {Email}", session.TrelloEmail);
-            await SendResponseAsync(chatId, "Failed to add card to Trello. Please check your configuration.");
-        }
-    }
-
-    private async Task SendResponseAsync(long chatId, string message)
-    {
-        await botService.SendMessageAsync(chatId, message);
     }
 }

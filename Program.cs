@@ -1,6 +1,7 @@
 using AddToTrelloInboxBot;
 using AddToTrelloInboxBot.Application.Interfaces;
 using AddToTrelloInboxBot.Application.Services;
+using AddToTrelloInboxBot.Application.Strategies;
 using AddToTrelloInboxBot.Domain.Interfaces;
 using AddToTrelloInboxBot.Infrastructure.Data;
 using AddToTrelloInboxBot.Infrastructure.Email;
@@ -34,6 +35,12 @@ builder.Services.AddSingleton<ITrelloInboxService, TrelloInboxService>();
 
 // Unit of Work (Scoped)
 builder.Services.AddScoped<ITrelloInboxProcessor, TrelloInboxProcessor>();
+
+// Strategies (Scoped)
+builder.Services.AddScoped<IUpdateStrategy, StartCommandStrategy>();
+builder.Services.AddScoped<IUpdateStrategy, ConfigureEmailStrategy>();
+builder.Services.AddScoped<IUpdateStrategy, UnconfiguredSessionStrategy>();
+builder.Services.AddScoped<IUpdateStrategy, ForwardToTrelloStrategy>();
 
 // Dependencies (Scoped)
 builder.Services.AddScoped<IChatSessionRepository, EfChatSessionRepository>();

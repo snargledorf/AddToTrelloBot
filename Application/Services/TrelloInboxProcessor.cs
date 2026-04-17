@@ -6,10 +6,11 @@ namespace AddToTrelloInboxBot.Application.Services;
 
 public class TrelloInboxProcessor(
     IChatSessionRepository repository,
-    IEmailSender emailSender,
-    IBotClient botClient,
+    IEnumerable<IUpdateStrategy> strategies,
     ILogger<TrelloInboxProcessor> logger) : ITrelloInboxProcessor
 {
+    private readonly List<IUpdateStrategy> _strategies = [.. strategies.OrderBy(s => s.Priority)];
+
     public async Task ProcessUpdateAsync(long chatId, string text, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(text)) 
@@ -17,42 +18,12 @@ public class TrelloInboxProcessor(
 
         ChatSession? session = await repository.GetByChatIdAsync(chatId);
 
-        if (text.StartsWith("/start"))
+        foreach (IUpdateStrategy strategy in _strategies.Where(strategy => strategy.CanHandle(text, session)))
         {
-            await SendResponseAsync(chatId, "Welcome! Please send your Trello Inbox email address first to configure this chat.");
+            await strategy.HandleAsync(chatId, text, session, ct);
             return;
         }
 
-        if (text.Contains("@") && text.Contains("trello.com"))
-        {
-            session ??= new ChatSession { ChatId = chatId };
-            session.TrelloEmail = text.Trim();
-            await repository.UpsertAsync(session);
-            await SendResponseAsync(chatId, $"Trello Inbox email configured to: {session.TrelloEmail}");
-            return;
-        }
-
-        if (session?.TrelloEmail == null)
-        {
-            await SendResponseAsync(chatId, "Please configure your Trello Inbox email address first by sending it to me.");
-            return;
-        }
-
-        // Forward message to Trello
-        try
-        {
-            await emailSender.SendEmailAsync(session.TrelloEmail, text, text);
-            await SendResponseAsync(chatId, "Card added to Trello!");
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Failed to send email to {Email}", session.TrelloEmail);
-            await SendResponseAsync(chatId, "Failed to add card to Trello. Please check your configuration.");
-        }
-    }
-
-    private async Task SendResponseAsync(long chatId, string message)
-    {
-        await botClient.SendMessageAsync(chatId, message);
+        logger.LogWarning("No strategy found to handle update for chat {ChatId}", chatId);
     }
 }

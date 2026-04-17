@@ -1,6 +1,5 @@
 using AddToTrelloInboxBot.Application.Interfaces;
 using AddToTrelloInboxBot.Domain.Interfaces;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Telegram.Bot;
 using Telegram.Bot.Polling;
@@ -42,8 +41,11 @@ public partial class TelegramBotService(
 
     private async Task HandleUpdateAsync(ITelegramBotClient botClient, Update update, CancellationToken cancellationToken)
     {
-        if (update.Message is not { } message) return;
-        if (message.Text is not { } messageText) return;
+        if (update.Message is not { } message) 
+            return;
+        
+        if (message.Text is not { } messageText) 
+            return;
 
         long chatId = message.Chat.Id;
         LogReceivedMessageFromChatIdText(chatId, messageText);
